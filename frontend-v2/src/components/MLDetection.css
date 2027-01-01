@@ -1,0 +1,837 @@
+/* ==========================================================
+   ML DETECTION — MAIN LAYOUT
+   ========================================================== */
+
+.ml-detection {
+  --ml-accent: #a78bfa;
+  --ml-accent-dark: #7c3aed;
+  --ml-text: #e2e8f0;
+  --ml-muted: #94a3b8;
+  --ml-border: #263449;
+  --ml-surface: #111c2e;
+  --ml-success: #34d399;
+  --ml-danger: #f87171;
+  --ml-warning: #fbbf24;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ml-detection,
+.ml-detection * {
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   PAGE HEADER
+   ========================================================== */
+
+.ml-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ml-page-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ml-page-title > svg {
+  color: var(--ml-accent);
+  flex-shrink: 0;
+}
+
+.ml-page-title h2 {
+  margin: 0 0 5px;
+  color: var(--ml-text);
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.ml-page-title p {
+  margin: 0;
+  color: var(--ml-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ==========================================================
+   SUMMARY CARDS
+   ========================================================== */
+
+.ml-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ml-summary-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  min-height: 158px;
+  padding: 20px;
+  overflow: hidden;
+  background: var(--ml-surface);
+  border: 1px solid var(--ml-border);
+  border-radius: 12px;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ml-summary-card:hover {
+  border-color: var(--ml-accent);
+  transform: translateY(-2px);
+}
+
+.ml-summary-card > svg {
+  color: var(--ml-accent);
+}
+
+.ml-summary-card > span {
+  color: var(--ml-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ml-summary-card > strong {
+  color: var(--ml-text);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-summary-card > small {
+  color: var(--ml-muted);
+  font-size: 12px;
+}
+
+.ml-summary-card .ml-model-name {
+  font-size: 20px;
+}
+
+.ml-summary-card.ml-orange > svg,
+.ml-summary-card.ml-orange > strong {
+  color: var(--ml-warning);
+}
+
+/* ==========================================================
+   PANELS
+   ========================================================== */
+
+.ml-upload-panel,
+.ml-results-panel,
+.ml-alerts-panel,
+.ml-details-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.ml-detection .panel-heading {
+  margin-bottom: 20px;
+}
+
+.ml-detection .panel-heading > svg {
+  color: var(--ml-accent);
+  flex-shrink: 0;
+}
+
+/* ==========================================================
+   BUTTONS
+   ========================================================== */
+
+.ml-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 9px 15px;
+  color: var(--ml-text);
+  background: #182437;
+  border: 1px solid var(--ml-border);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.ml-button:hover:not(:disabled) {
+  background: #25334a;
+  border-color: var(--ml-accent);
+}
+
+.ml-button:focus-visible {
+  outline: 2px solid var(--ml-accent);
+  outline-offset: 3px;
+}
+
+.ml-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ml-primary-button {
+  color: #ffffff;
+  background: var(--ml-accent-dark);
+  border-color: var(--ml-accent-dark);
+}
+
+.ml-primary-button:hover:not(:disabled) {
+  background: #6d28d9;
+  border-color: var(--ml-accent);
+}
+
+/* ==========================================================
+   CSV UPLOAD AREA
+   ========================================================== */
+
+.ml-upload-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 205px;
+  padding: 32px 20px;
+  background: rgba(139, 92, 246, 0.045);
+  border: 2px dashed rgba(167, 139, 250, 0.4);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ml-upload-zone:hover,
+.ml-upload-zone:focus-within {
+  background: rgba(139, 92, 246, 0.09);
+  border-color: var(--ml-accent);
+}
+
+.ml-upload-zone > svg {
+  color: var(--ml-accent);
+}
+
+.ml-upload-zone > strong {
+  max-width: 100%;
+  color: var(--ml-text);
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ml-upload-zone > span {
+  color: var(--ml-muted);
+  font-size: 13px;
+}
+
+/* Keep the native file input keyboard-accessible. */
+
+.ml-upload-zone input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ml-upload-zone:has(input:disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================================
+   CSV FORMAT INFORMATION
+   ========================================================== */
+
+.ml-format-details {
+  margin-top: 16px;
+  padding: 15px;
+  background: rgba(148, 163, 184, 0.035);
+  border: 1px solid var(--ml-border);
+  border-radius: 8px;
+}
+
+.ml-format-details summary {
+  color: var(--ml-accent);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ml-format-details summary:focus-visible {
+  outline: 2px solid var(--ml-accent);
+  outline-offset: 4px;
+}
+
+.ml-format-details p {
+  margin: 12px 0;
+  color: var(--ml-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ml-column-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ml-column-list code {
+  max-width: 100%;
+  padding: 6px 10px;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  border-radius: 5px;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ml-upload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.ml-upload-actions .ml-primary-button {
+  min-height: 43px;
+  flex: 1;
+}
+
+/* ==========================================================
+   PROCESSING INDICATOR
+   ========================================================== */
+
+.ml-processing {
+  margin-top: 20px;
+}
+
+.ml-progress-track {
+  position: relative;
+  height: 7px;
+  overflow: hidden;
+  background: #263449;
+  border-radius: 20px;
+}
+
+.ml-progress-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #c4b5fd
+  );
+  border-radius: inherit;
+  animation: ml-indeterminate 1.6s ease-in-out infinite;
+}
+
+@keyframes ml-indeterminate {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(290%);
+  }
+}
+
+.ml-processing p {
+  margin: 12px 0 0;
+  color: var(--ml-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ==========================================================
+   SUCCESS AND ERROR MESSAGES
+   ========================================================== */
+
+.ml-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 13px 15px;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.ml-message > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ml-error {
+  color: var(--ml-danger);
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.ml-success {
+  color: var(--ml-success);
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.ml-success-icon {
+  color: var(--ml-success) !important;
+}
+
+/* ==========================================================
+   ANALYSIS RESULTS
+   ========================================================== */
+
+.ml-result-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.ml-result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  background: rgba(148, 163, 184, 0.035);
+  border: 1px solid var(--ml-border);
+  border-radius: 9px;
+}
+
+.ml-result-card span {
+  color: var(--ml-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ml-result-card strong {
+  color: var(--ml-accent);
+  font-size: 26px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-features {
+  padding-top: 18px;
+  border-top: 1px solid var(--ml-border);
+}
+
+.ml-features h4 {
+  margin: 0 0 8px;
+  color: var(--ml-text);
+  font-size: 15px;
+}
+
+.ml-features p {
+  margin: 0 0 12px;
+  color: var(--ml-muted);
+  font-size: 13px;
+}
+
+/* ==========================================================
+   SEARCH AND FILTERS
+   ========================================================== */
+
+.ml-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ml-filter-bar input {
+  flex: 1 1 160px;
+  min-width: 0;
+  min-height: 39px;
+  padding: 10px 12px;
+  color: var(--ml-text);
+  background: #0d1727;
+  border: 1px solid var(--ml-border);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.ml-filter-bar input::placeholder {
+  color: #7c8ba1;
+}
+
+.ml-filter-bar input:focus {
+  border-color: var(--ml-accent);
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.1);
+}
+
+.ml-filter-bar input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================================
+   ML ALERT TABLE
+   ========================================================== */
+
+.ml-alerts-panel .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ml-alert-table {
+  width: 100%;
+  min-width: 800px;
+  border-collapse: collapse;
+}
+
+.ml-alert-table th,
+.ml-alert-table td {
+  padding: 13px 12px;
+  font-size: 13px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.ml-alert-table th {
+  color: var(--ml-muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ml-alert-table td {
+  color: var(--ml-text);
+  border-bottom: 1px solid var(--ml-border);
+  overflow-wrap: anywhere;
+}
+
+.ml-alert-table tbody tr:hover {
+  background: rgba(167, 139, 250, 0.035);
+}
+
+.ml-alert-table td.ml-score {
+  color: var(--ml-accent);
+  font-family: Consolas, monospace;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-severity-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  color: var(--ml-warning);
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.ml-view-button {
+  min-height: 32px;
+  padding: 6px 10px;
+  color: var(--ml-accent);
+  font-size: 12px;
+}
+
+/* ==========================================================
+   EMPTY AND LOADING STATES
+   ========================================================== */
+
+.ml-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 160px;
+  padding: 25px;
+  color: var(--ml-muted);
+  text-align: center;
+}
+
+.ml-empty-state > svg {
+  color: var(--ml-accent);
+}
+
+.ml-empty-state p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* ==========================================================
+   PAGINATION
+   ========================================================== */
+
+.ml-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--ml-border);
+}
+
+.ml-pagination > span {
+  color: var(--ml-muted);
+  font-size: 12px;
+}
+
+.ml-pagination-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ml-pagination-controls > span {
+  color: var(--ml-text);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ==========================================================
+   INDIVIDUAL ALERT DETAILS
+   ========================================================== */
+
+.ml-details-panel {
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.ml-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ml-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  background: rgba(148, 163, 184, 0.035);
+  border: 1px solid var(--ml-border);
+  border-radius: 8px;
+}
+
+.ml-detail-item > span {
+  color: var(--ml-muted);
+  font-size: 12px;
+}
+
+.ml-detail-item > strong {
+  color: var(--ml-text);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ml-evidence {
+  margin-top: 20px;
+  padding: 18px;
+  background: rgba(139, 92, 246, 0.045);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-left: 3px solid var(--ml-accent);
+  border-radius: 8px;
+}
+
+.ml-evidence h4 {
+  margin: 0 0 10px;
+  color: var(--ml-accent);
+  font-size: 14px;
+}
+
+.ml-evidence p {
+  margin: 0;
+  color: var(--ml-text);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================
+   ANALYST ASSESSMENT NOTE
+   ========================================================== */
+
+.ml-assessment-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 15px;
+  background: rgba(245, 158, 11, 0.045);
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  border-radius: 8px;
+}
+
+.ml-assessment-note > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ml-warning);
+}
+
+.ml-assessment-note p {
+  margin: 0;
+  color: var(--ml-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN
+   ========================================================== */
+
+@media (max-width: 1200px) {
+  .ml-summary-grid,
+  .ml-result-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ml-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .ml-detection {
+    gap: 18px;
+  }
+
+  .ml-page-title h2 {
+    font-size: 20px;
+  }
+
+  .ml-summary-grid,
+  .ml-result-grid,
+  .ml-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ml-summary-card,
+  .ml-result-card,
+  .ml-detail-item {
+    padding: 14px;
+  }
+
+  .ml-summary-card {
+    min-height: 140px;
+  }
+
+  .ml-summary-card > strong {
+    font-size: 23px;
+  }
+
+  .ml-summary-card .ml-model-name {
+    font-size: 17px;
+  }
+
+  .ml-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ml-filter-bar input {
+    flex: auto;
+    width: 100%;
+  }
+
+  .ml-pagination {
+    justify-content: center;
+  }
+
+  .ml-pagination-controls {
+    justify-content: center;
+  }
+
+  .ml-upload-zone {
+    min-height: 175px;
+    padding: 24px 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ml-summary-grid,
+  .ml-result-grid,
+  .ml-details-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ml-upload-actions {
+    flex-direction: column;
+  }
+
+  .ml-upload-actions .ml-button {
+    width: 100%;
+  }
+}
+
+/* Respect accessibility preferences. */
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-detection *,
+  .ml-detection *::before,
+  .ml-detection *::after {
+    transition: none !important;
+  }
+
+  .ml-progress-indicator {
+    width: 100%;
+    animation: none;
+    opacity: 0.65;
+  }
+
+  .ml-summary-card:hover {
+    transform: none;
+  }
+
+  .ml-detection .spin {
+    animation: none;
+  }
+}

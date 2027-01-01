@@ -1,0 +1,163 @@
+.soc-auth-status-screen {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #080f1d;
+  color: #e2e8f0;
+}
+
+.soc-auth-status-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  background: #111c2d;
+  border: 1px solid #26374d;
+  border-radius: 18px;
+}
+
+.soc-auth-status-card > svg {
+  color: #22d3ee;
+}
+
+.soc-auth-status-card h1 {
+  margin: 0;
+  font-size: 23px;
+  color: #f1f5f9;
+}
+
+.soc-auth-status-card p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.soc-auth-status-card button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: #0e7490;
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.soc-auth-status-card button:hover {
+  background: #0891b2;
+}
+
+.soc-authenticated-shell {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.soc-session-bar {
+  box-sizing: border-box;
+  position: relative;
+  z-index: 50;
+  min-height: 48px;
+  width: 100%;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #0b1423;
+  border-bottom: 1px solid #26374d;
+  color: #cbd5e1;
+}
+
+.soc-session-identity {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.soc-session-shield {
+  flex-shrink: 0;
+  color: #22d3ee;
+}
+
+.soc-session-label {
+  color: #94a3b8;
+}
+
+.soc-session-user {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.soc-session-user span {
+  overflow-wrap: anywhere;
+}
+
+.soc-session-role {
+  padding: 4px 8px;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  color: #cbd5e1;
+  background: #172334;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.soc-session-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  background: transparent;
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.soc-session-logout:hover {
+  color: #fca5a5;
+  border-color: #f87171;
+  background: rgba(127, 29, 29, 0.15);
+}
+
+.soc-session-logout:focus-visible,
+.soc-auth-status-card button:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .soc-session-bar {
+    padding: 8px 12px;
+  }
+
+  .soc-session-label {
+    display: none;
+  }
+}

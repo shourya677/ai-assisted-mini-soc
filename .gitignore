@@ -1,0 +1,77 @@
+
+# Python environments
+.venv/
+venv/
+
+# Python cache and test cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+
+# Uploaded files
+backend/app/uploads/
+
+# Frontend dependencies and build output
+frontend-v2/node_modules/
+frontend-v2/dist/
+
+# Local databases and database backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Local safety backups and archives
+.safety-backups/
+backend.zip
+*.backup.json
+
+# Generated benchmark output
+ml_memory_benchmark_*.csv
+ml_test_sample.csv
+
+# Temporary validation files
+empty_test.csv
+invalid_outcome_test.csv
+invalid_timestamp_test.csv
+missing_columns_test.csv
+oversized_test.csv
+invalid_test.txt
+
+# Python coverage
+.coverage
+htmlcov/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Private keys and certificate containers
+*.pem
+*.key
+*.pfx
+*.p12
+*.p8
+
+# V1.0 publication safety exclusions
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.joblib
+*.pickle
+*.pkl
+*.log
+*.backup
